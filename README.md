@@ -7,6 +7,8 @@ designed for a tablet or laptop lying flat on the table between players.
 Chess, Nine Men's Morris, Quoridor, Chinese Checkers, Connect Four, Onitama,
 and Yacht Dice — all twelve playable.
 
+**Play:** <https://face-to-face.tinyibex.com>
+
 ## Features
 
 - **Checkers** with full American rules: multi-jumps, kings, optional
@@ -96,6 +98,17 @@ working on the app:
 
 ```sh
 docker compose -f docker-compose.build.yml up --build -d
+```
+
+## Cloudflare
+
+The live site runs on Cloudflare Workers, which serves the built `dist/` folder
+as static files (see `wrangler.jsonc`). Every push to `main` runs
+`.github/workflows/deploy.yml`: engine tests, build, deploy. To deploy by hand
+with your own Cloudflare login:
+
+```sh
+npm run deploy
 ```
 
 ## Releases
